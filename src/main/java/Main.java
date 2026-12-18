@@ -1,12 +1,42 @@
-import zero.ui.Label;
-import zero.App;
+import zero.Color;
+import zero.GameApp;
 
-public class Main extends App {
-    @Override public void settings() { padding(20); }
+// Click the rock to earn cash.
 
-    public void setup() {
-        var greeting = new Label("Hello, world!");
-        show(greeting);
+public class Main extends GameApp {
+    private static final double ROCK_X = 400;
+    private static final double ROCK_Y = 200;
+    private static final double ROCK_SIZE = 170;
+
+    private int cash = 0;
+
+    @Override
+    public void settings() {
+        title("Mining Tycoon");
     }
-    public static void main(String[] args) { launch(args); }
+
+    @Override
+    public void update(double seconds) {
+        if (mousePressed() && Math.hypot(mouseX() - ROCK_X, mouseY() - ROCK_Y) <= ROCK_SIZE / 2) {
+            cash++;
+        }
+    }
+
+    @Override
+    public void draw() {
+        background(Color.rgb(50, 38, 30));
+        fill(Color.rgb(130, 130, 140));
+        circle(ROCK_X, ROCK_Y, ROCK_SIZE);
+
+        fill(Color.GOLD);
+        textSize(22);
+        text("$" + cash, 16, 30);
+        fill(Color.WHITE);
+        textSize(16);
+        textCentered("Click the rock to mine it", ROCK_X, 340);
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
 }
