@@ -1,8 +1,7 @@
 import zero.Color;
 import zero.GameApp;
 
-// Click the rock to earn cash.
-
+// Mining Tycoon: click the rock to get cash
 public class Main extends GameApp {
     private static final double ROCK_X = 400;
     private static final double ROCK_Y = 200;
@@ -17,6 +16,7 @@ public class Main extends GameApp {
 
     @Override
     public void update(double seconds) {
+        // only counts if you click inside the rock
         if (mousePressed() && Math.hypot(mouseX() - ROCK_X, mouseY() - ROCK_Y) <= ROCK_SIZE / 2) {
             cash++;
         }
