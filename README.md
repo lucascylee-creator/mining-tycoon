@@ -9,3 +9,4 @@ Open it in Zero and click **Run**.
 ## Progress log
 
 - 2026-12-18: Set up Main as a GameApp. You can click a rock for cash.
+- 2026-12-18: Added Player and Rock. Rocks have HP, crack (crack lines are in an array) and unlock deeper layers.
